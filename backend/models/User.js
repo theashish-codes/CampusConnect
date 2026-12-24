@@ -25,7 +25,28 @@ const userSchema = new mongoose.Schema(
     },
 
     department: String,
+
+
     year: String,
+
+    // ✨ NEW: Auto-generated Campus ID
+    campusId: {
+      type: String,
+      unique: true,
+      sparse: true, // Only unique for students who have it
+    },
+
+    // ✨ NEW: Joining year for ID generation
+    joiningYear: {
+      type: Number,
+    },
+
+    // ✨ NEW: Course type for students
+    course: {
+      type: String,
+      enum: ["B.Tech", "M.Tech", "BCA", "MCA", "BSc", "MSc"],
+    },
+
   },
   { timestamps: true }
 );

@@ -2,6 +2,7 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const connectDB = require("./config/db");
+const userRoutes = require("./routes/userRoutes");
 
 dotenv.config();
 connectDB();
@@ -23,10 +24,19 @@ app.use("/api/test", require("./routes/testRoutes"));
 //Register attendance route in server.js
 app.use("/api/attendance", require("./routes/attendenceRoutes"));
 
+app.use("/api/users", userRoutes);
 const subjectRoutes = require("./routes/subjectRoutes");
 
 app.use("/api/subjects", subjectRoutes);
 
+const noticeRoutes = require('./routes/noticeRoutes');
+
+// Add with other routes
+app.use('/api/notices', noticeRoutes);
+
+
+// Register leave routes
+app.use("/api/leaves", require("./routes/leaveRoutes"));
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

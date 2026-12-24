@@ -1,11 +1,13 @@
 const express = require("express");
-// const Router = express.Router();
+const Router = express.Router();
 
 const {
   markAttendance,
   getStudentAttendance,
   getMyAttendanceSummary,
-  getAttendancePercentage,
+  // getAttendancePercentage,
+  getStudentSummary,
+  getSubjectSummary
 } = require("../controllers/attendanceController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -23,7 +25,7 @@ router.post(
 
 // Student views own attendance
 router.get(
-  "/my",
+  "/my-records",
   protect,
   authorizeRoles("student"),
   getStudentAttendance
@@ -42,6 +44,22 @@ router.get(
 //   "/percentage/:studentId/:subject",
 //   getAttendancePercentage
 // );
+
+//get summary for any student (admin/faculty)
+router.get(
+  "/summary/student/:studentId",
+  protect,
+  authorizeRoles("admin", "faculty","hod"),
+  getStudentSummary
+);
+
+//get subject-wise summary for any student (admin/faculty)
+router.get(
+  "/summary/subject/:subjectId",
+  protect,
+  authorizeRoles("admin", "faculty","hod"),
+  getSubjectSummary
+);
 
 
 module.exports = router;
