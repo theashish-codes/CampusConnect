@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 // import LeaveApprovals from "../../components/faculty/LeaveApprovals";
+import MarkAttendance from "../../components/faculty/MarkAttendance";
 
 export default function FacultyDashboard() {
   const navigate = useNavigate();
@@ -16,7 +17,7 @@ export default function FacultyDashboard() {
           <h1 className="text-3xl font-bold">📘 Faculty Dashboard</h1>
           <button onClick={logout} className="px-4 py-2 bg-red-600 rounded-lg">Logout</button>
         </div>
-        {/* <LeaveApprovals /> */}
+        <MarkAttendance />
       </div>
     </div>
   );

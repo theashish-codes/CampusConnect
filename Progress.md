@@ -32,3 +32,28 @@ Route file is spelled attendenceRoutes.js
 3. Backend registration is open to anyone (must be admin only, fix before deploying)
 4. Campus ID numbering can repeat after a student is deleted
 Leave: block overlapping dates (decide if rejected also blocks)
+
+
+# CampusConnect checkpoint (25 Dec 2026)
+
+## Done
+- Login and protected pages
+- Admin: add users, create subjects, post notices
+- Student: profile, attendance, apply for leave and see status
+- HOD: dashboard with leave approvals
+
+## Next
+1. Test: student applies, HOD approves, student sees "approved"
+2. Faculty: mark attendance (needs student list and faculty's subjects from backend)
+3. Complaints and fees (backend, then frontend)
+
+## Fix later
+1. Subjects need a course (course, semester, subject)
+2. All tabs share one login (localStorage)
+3. Registration API is open to anyone (fix before deploying)
+4. Campus ID numbering can repeat after a student is deleted
+5. Leave: block overlapping dates
+6. HOD should see only their department's leaves
+7. /register page is still reachable by typing the URL
+8. Check that the faculty member teaches the subject being marked
+9. Attendance needs class and period

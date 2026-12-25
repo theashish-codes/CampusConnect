@@ -92,3 +92,14 @@ exports.getFaculty = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+exports.getStudents = async (req, res) => {
+  try {
+    const students = await User.find({ role: "student" })
+      .select("name campusId")
+      .sort({ campusId: 1 });
+    res.json({ success: true, data: students });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
