@@ -24,3 +24,10 @@ Node, Express, MongoDB backend; React, Vite, Tailwind frontend
 Subject model file: models/Subjects.js
 Middleware: middleware/authMiddleware.js, roleMiddleware.js
 Route file is spelled attendenceRoutes.js
+
+
+## Fix later
+1. Subjects need a course (course → semester → subject)
+2. All tabs share one login (localStorage)
+3. Backend registration is open to anyone (must be admin only, fix before deploying)
+4. Campus ID numbering can repeat after a student is deleted

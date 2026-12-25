@@ -21,7 +21,7 @@ exports.registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
 
-    userData={
+    const userData={
       name,
       email,
       password: hashedPassword,

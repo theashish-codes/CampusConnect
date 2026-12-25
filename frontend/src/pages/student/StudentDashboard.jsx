@@ -82,7 +82,7 @@ export default function StudentDashboard() {
   }
   return (
     <div className="min-h-screen bg-slate-900 text-white p-6">
-      <h1 className="text-3xl font-bold mb-6">🎓 Student Dashboard</h1>
+      <h1 className="relative flex items-center text-3xl font-bold mb-6 ">🎓 Student Dashboard</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <ProfileCard student={student}/>

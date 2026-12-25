@@ -84,3 +84,11 @@ exports.updateProfile = async (req, res) => {
     });
   }
 };
+exports.getFaculty = async (req, res) => {
+  try {
+    const faculty = await User.find({ role: "faculty" }).select("name email department");
+    res.json({ success: true, data: faculty });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
