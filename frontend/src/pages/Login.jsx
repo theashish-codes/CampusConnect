@@ -22,11 +22,7 @@ export default function Login() {
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      if (user.role === "hod") {
-        setError("HOD dashboard is not built yet");
-      } else {
-        navigate(`/${user.role}/dashboard`);
-      }
+      navigate(`/${user.role}/dashboard`);
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     } finally {

@@ -16,7 +16,7 @@ router.post("/", protect, authorizeRoles("student"), applyLeave);
 router.get("/my", protect, authorizeRoles("student"), getMyLeaves);
 
 // Faculty / HOD
-router.get("/pending", protect, authorizeRoles("faculty", "hod"), getPendingLeaves);
-router.patch("/:id", protect, authorizeRoles("faculty", "hod"), reviewLeave);
+router.get("/pending", protect, authorizeRoles("hod"), getPendingLeaves);
+router.patch("/:id", protect, authorizeRoles("hod"), reviewLeave);
 
 module.exports = router;

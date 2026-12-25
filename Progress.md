@@ -31,3 +31,4 @@ Route file is spelled attendenceRoutes.js
 2. All tabs share one login (localStorage)
 3. Backend registration is open to anyone (must be admin only, fix before deploying)
 4. Campus ID numbering can repeat after a student is deleted
+Leave: block overlapping dates (decide if rejected also blocks)
