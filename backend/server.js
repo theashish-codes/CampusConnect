@@ -38,6 +38,12 @@ app.use('/api/notices', noticeRoutes);
 // Register leave routes
 app.use("/api/leaves", require("./routes/leaveRoutes"));
 
+app.use("/api/complaints", require("./routes/complaintRoutes"));
+
+app.use("/api/fees", require("./routes/feeRoutes"));
+
+
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

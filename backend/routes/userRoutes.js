@@ -15,6 +15,7 @@ router.put('/me', protect, updateProfile);
 // Get faculty members
 router.get('/faculty', protect, authorizeRoles('admin'), getFaculty);
 
-router.get('/students', protect, authorizeRoles('faculty'), getStudents);
+// router.get('/students', protect, authorizeRoles('faculty'), getStudents);
 
+router.get("/students", protect, authorizeRoles("faculty", "admin", "hod"), getStudents);
 module.exports = router;

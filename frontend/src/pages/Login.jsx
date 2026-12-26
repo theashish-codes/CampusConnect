@@ -19,8 +19,8 @@ export default function Login() {
       const res = await loginUser(email, password);
       const { token, user } = res.data;
 
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(user));
+      sessionStorage.setItem("token", token);
+      sessionStorage.setItem("user", JSON.stringify(user));
 
       navigate(`/${user.role}/dashboard`);
     } catch (err) {

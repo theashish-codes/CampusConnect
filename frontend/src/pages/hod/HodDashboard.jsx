@@ -1,11 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import LeaveApprovals from "../../components/hod/LeaveApprovals";
+import ComplaintList from "../../components/ComplaintList";
+import FeeDesk from "../../components/FeeDesk";
+
 
 export default function HodDashboard() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear();
+    sessionStorage.clear();
     navigate("/");
   };
 
@@ -17,6 +20,8 @@ export default function HodDashboard() {
           <button onClick={logout} className="px-4 py-2 bg-red-600 rounded-lg">Logout</button>
         </div>
         <LeaveApprovals />
+        <ComplaintList />
+        <FeeDesk />
       </div>
     </div>
   );

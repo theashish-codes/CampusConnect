@@ -12,7 +12,7 @@ export default function MarkAttendance() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const me = JSON.parse(localStorage.getItem("user"));
+    const me = JSON.parse(sessionStorage.getItem("user"));
     Promise.all([getSubjects(), getStudents()])
       .then(([sub, stu]) => {
         setSubjects(sub.data.filter((s) => s.faculty?._id === me._id));

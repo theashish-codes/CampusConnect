@@ -3,11 +3,15 @@ import { useNavigate } from "react-router-dom";
 import AddUserForm from "../../components/admin/AddUserForm";
 import AddSubjectForm from "../../components/admin/AddSubjectForm";
 import AddNoticeForm from "../../components/admin/AddNoticeForm";       
+import ComplaintList from "../../components/ComplaintList";
+import FeeDesk from "../../components/FeeDesk";
 
 const sections = [
   { id: "users", icon: "👤", title: "Add User", text: "Students, faculty and HOD" },
   { id: "subjects", icon: "📚", title: "Subjects", text: "Create and assign faculty" },
   { id: "notices", icon: "📢", title: "Notices", text: "Post announcements" },
+  { id: "complaints", icon: "📮", title: "Complaints", text: "View and resolve complaints" },
+  { id: "fees", icon: "💰", title: "Fees", text: "Manage fee payments" },
 ];
 
 export default function AdminDashboard() {
@@ -15,7 +19,7 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear();
+    sessionStorage.clear();
     navigate("/");
   };
 
@@ -51,6 +55,8 @@ export default function AdminDashboard() {
           {active === "users" && <AddUserForm />}
           {active === "subjects" && <AddSubjectForm />}
           {active === "notices" && <AddNoticeForm />}
+          {active === "complaints" && <ComplaintList />}
+          {active === "fees" && <FeeDesk />}
         </div>
       </div>
     </div>

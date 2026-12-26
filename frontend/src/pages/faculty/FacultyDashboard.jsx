@@ -6,7 +6,7 @@ export default function FacultyDashboard() {
   const navigate = useNavigate();
 
   const logout = () => {
-    localStorage.clear();
+    sessionStorage.clear();
     navigate("/");
   };
 

@@ -16,7 +16,7 @@ export default function StudentDashboard() {
     // Simulate fetching student data
     const fetchStudentData = async () => {try {
 
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         const response = await fetch(
           "http://localhost:5000/api/users/me",
@@ -41,7 +41,7 @@ export default function StudentDashboard() {
 
     const fetchNoticeCount = async () => {
       try {
-        const token = localStorage.getItem("token");
+        const token = sessionStorage.getItem("token");
 
         const response = await fetch("http://localhost:5000/api/notices", {
           method: "GET",
