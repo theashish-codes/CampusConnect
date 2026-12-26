@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
 import NoticeCard from '../components/NoticeCard';
+import api from '../api/axios';
+
 
 const NoticeBoard = () => {
   const [notices, setNotices] = useState([]);
@@ -32,11 +34,7 @@ const NoticeBoard = () => {
         return;
       }
 
-      const response = await axios.get('http://localhost:5000/api/notices', {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      });
+      const response = await api.get('/notices');
 
       setNotices(response.data.data);
       setError(null);
